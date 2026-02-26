@@ -1,0 +1,20 @@
+torchrun --nnodes=1 --nproc_per_node=3 --master_port=57922 main.py train --train /data/CopyNE/data_to_upload/aishell_dataset/train_addne.json \
+                     --dev /data/CopyNE/data_to_upload/aishell_dataset/dev_addne.json \
+                     --test /data/CopyNE/data_to_upload/aishell_dataset/test_addne.json \
+                     --add_context \
+                     --pad_context 2 \
+                     --att_type simpleatt \
+                     --add_copy_loss \
+                     --train_ne_dict data_to_upload/aishell_vocab/train_ne.vocab \
+                     --dev_ne_dict data_to_upload/aishell_vocab/dev_ne.vocab \
+                     --path exp/parco_aishell_beta1_conformer_notone/ \
+                     --batch_size 64 \
+                     --seed 777 \
+                     --config conf/parco-conformer.yaml \
+                     --char_dict data_to_upload/aishell_vocab/char.vocab \
+                     --cmvn data_to_upload/aishell1_global_cmvn_mel80 \
+                     --num_workers 6 \
+                     --use_phn \
+                     --lang CN \
+                     --use_cl \
+                     --phn_dict data_to_upload/aishell_vocab/phn_no_tone.vocab
